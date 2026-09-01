@@ -605,7 +605,7 @@ Detailed steps to use this registration method:
 
             ``` { .text }
             cd PCKIDRetrievalTool
-            sudo LD_LIBRARY_PATH=$PWD ./PCKIDRetrievalTool -f host_$(hostnamectl --static).csv
+            sudo ./PCKIDRetrievalTool -f host_$(hostnamectl --static).csv
             ```
 
         === "RHEL 10.2"
@@ -619,14 +619,14 @@ Detailed steps to use this registration method:
 
             ``` { .text }
             cd PCKIDRetrievalTool
-            sudo LD_LIBRARY_PATH=$PWD ./PCKIDRetrievalTool -f host_$(hostnamectl --static).csv
+            sudo ./PCKIDRetrievalTool -f host_$(hostnamectl --static).csv
             ```
 
         === "Ubuntu 26.04"
 
             ``` { .text }
             cd PCKIDRetrievalTool
-            sudo LD_LIBRARY_PATH=$PWD ./PCKIDRetrievalTool -f host_$(hostnamectl --static).csv
+            sudo ./PCKIDRetrievalTool -f host_$(hostnamectl --static).csv
             ```
 
     On successful execution of the PCKCIDRT, you'll see output similar to the following:
@@ -930,7 +930,7 @@ Detailed steps to use this registration method:
         === "openSUSE 16"
 
             ``` { .text }
-            sudo LD_LIBRARY_PATH=$PWD ./PCKIDRetrievalTool \
+            sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
                 -proxy_type YOUR_PROXY_TYPE \
@@ -950,7 +950,7 @@ Detailed steps to use this registration method:
         === "SLES 16.0 QU0"
 
             ``` { .text }
-            sudo LD_LIBRARY_PATH=$PWD ./PCKIDRetrievalTool \
+            sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
                 -proxy_type YOUR_PROXY_TYPE \
@@ -959,7 +959,7 @@ Detailed steps to use this registration method:
         === "Ubuntu 26.04"
 
             ``` { .text }
-            sudo LD_LIBRARY_PATH=$PWD ./PCKIDRetrievalTool \
+            sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
                 -proxy_type YOUR_PROXY_TYPE \
