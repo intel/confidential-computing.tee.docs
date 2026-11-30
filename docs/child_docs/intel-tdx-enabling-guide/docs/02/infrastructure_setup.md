@@ -366,7 +366,7 @@ Detailed steps to use this registration method:
     The following shows a sample log for a successful registration:
 
     ``` { .text }
-    [date time] INFO: SGX Registration Agent version: 1.27.101.1
+    [date time] INFO: SGX Registration Agent version: 1.28.100.1
     [date time] INFO: Starts Registration Agent Flow.
     [date time] INFO: Registration Flow - PLATFORM_ESTABLISHMENT or TCB_RECOVERY passed successfully.
     [date time] INFO: Finished Registration Agent Flow.
@@ -501,7 +501,7 @@ Detailed steps to use this registration method:
             ``` { .text }
             sudo dnf install -y wget xxd
             wget -O PCKIDRetrievalTool.tar.gz \
-                https://download.01.org/intel-sgx/sgx-dcap/1.27.1/linux/distro/centos-stream10/PCKIDRetrievalTool_v1.27.101.1.tar.gz
+                https://download.01.org/intel-sgx/sgx-dcap/1.28/linux/distro/centos-stream10/PCKIDRetrievalTool_v1.28.100.1.tar.gz
             mkdir -p PCKIDRetrievalTool
             tar xvzf PCKIDRetrievalTool.tar.gz \
                 --strip-components=1 \
@@ -513,7 +513,7 @@ Detailed steps to use this registration method:
             ``` { .text }
             sudo zypper install -y tar
             wget -O PCKIDRetrievalTool.tar.gz \
-                https://download.01.org/intel-sgx/sgx-dcap/1.27.1/linux/distro/suse16-server/PCKIDRetrievalTool_v1.27.101.1.tar.gz
+                https://download.01.org/intel-sgx/sgx-dcap/1.28/linux/distro/suse16-server/PCKIDRetrievalTool_v1.28.100.1.tar.gz
             mkdir -p PCKIDRetrievalTool
             tar xvzf PCKIDRetrievalTool.tar.gz \
                 --strip-components=1 \
@@ -525,7 +525,7 @@ Detailed steps to use this registration method:
             ``` { .text }
             sudo dnf install -y wget xxd
             wget -O PCKIDRetrievalTool.tar.gz \
-                https://download.01.org/intel-sgx/sgx-dcap/1.27.1/linux/distro/rhel10.2-server/PCKIDRetrievalTool_v1.27.101.1.tar.gz
+                https://download.01.org/intel-sgx/sgx-dcap/1.28/linux/distro/rhel10.2-server/PCKIDRetrievalTool_v1.28.100.1.tar.gz
             mkdir -p PCKIDRetrievalTool
             tar xvzf PCKIDRetrievalTool.tar.gz \
                 --strip-components=1 \
@@ -537,7 +537,7 @@ Detailed steps to use this registration method:
             ``` { .text }
             sudo zypper install -y wget tar
             wget -O PCKIDRetrievalTool.tar.gz \
-                https://download.01.org/intel-sgx/sgx-dcap/1.27.1/linux/distro/suse16-server/PCKIDRetrievalTool_v1.27.101.1.tar.gz
+                https://download.01.org/intel-sgx/sgx-dcap/1.28/linux/distro/suse16-server/PCKIDRetrievalTool_v1.28.100.1.tar.gz
             mkdir -p PCKIDRetrievalTool
             tar xvzf PCKIDRetrievalTool.tar.gz \
                 --strip-components=1 \
@@ -549,7 +549,7 @@ Detailed steps to use this registration method:
             ``` { .text }
             sudo apt install -y wget
             wget -O PCKIDRetrievalTool.tar.gz \
-                https://download.01.org/intel-sgx/sgx-dcap/1.27.1/linux/distro/ubuntu26.04-server/PCKIDRetrievalTool_v1.27.101.1.tar.gz
+                https://download.01.org/intel-sgx/sgx-dcap/1.28/linux/distro/ubuntu26.04-server/PCKIDRetrievalTool_v1.28.100.1.tar.gz
             mkdir -p PCKIDRetrievalTool
             tar xvzf PCKIDRetrievalTool.tar.gz \
                 --strip-components=1 \
@@ -632,7 +632,7 @@ Detailed steps to use this registration method:
     On successful execution of the PCKCIDRT, you'll see output similar to the following:
 
     ``` { .text }
-    Intel(R) Software Guard Extensions PCK Cert ID Retrieval Tool Version 1.27.101.1
+    Intel(R) Software Guard Extensions PCK Cert ID Retrieval Tool Version 1.28.100.1
 
     Registration status has been set to completed status.
     host_<hostname>.csv has been generated successfully!
