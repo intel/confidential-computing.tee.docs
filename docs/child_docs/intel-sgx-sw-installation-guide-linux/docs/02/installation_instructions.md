@@ -76,32 +76,19 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
                 https://download.01.org/intel-sgx/latest/linux-latest/distro/Debian12/sgx_debian_local_repo.tgz
             ```
 
-        === "Debian 10"
-            ```bash
-            curl -fsSLO \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/Debian10/sgx_debian_local_repo.tgz
-            ```
-
     - Verify that the repository archive has the expected, publicly-available checksum:
 
         === "Debian 13"
             ```bash
             local_sum=$(sha256sum sgx_debian_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/Debian13/sgx_debian_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/Debian13/sgx_debian_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
         === "Debian 12"
             ```bash
             local_sum=$(sha256sum sgx_debian_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/Debian12/sgx_debian_local_repo.tgz' | awk '{print $1}')
-            if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
-            ```
-
-        === "Debian 10"
-            ```bash
-            local_sum=$(sha256sum sgx_debian_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/Debian10/sgx_debian_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/Debian12/sgx_debian_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
@@ -114,12 +101,6 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
             ```
 
         === "Debian 12"
-            ```bash
-            sudo mkdir -p /opt/intel
-            sudo tar xzf sgx_debian_local_repo.tgz -C /opt/intel
-            ```
-
-        === "Debian 10"
             ```bash
             sudo mkdir -p /opt/intel
             sudo tar xzf sgx_debian_local_repo.tgz -C /opt/intel
@@ -139,12 +120,6 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
                 | sudo tee /etc/apt/sources.list.d/sgx_debian_local_repo.list
             ```
 
-        === "Debian 10"
-            ```bash
-            echo 'deb [signed-by=/usr/share/keyrings/intel-sgx-keyring.asc arch=amd64] file:///opt/intel/sgx_debian_local_repo buster main' \
-                | sudo tee /etc/apt/sources.list.d/sgx_debian_local_repo.list
-            ```
-
     - Add the public key of the package repository to the list of trusted keys that are used by `apt` to authenticate packages:
 
         === "Debian 13"
@@ -157,11 +132,6 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
             sudo cp /opt/intel/sgx_debian_local_repo/keys/intel-sgx.key /etc/apt/keyrings/intel-sgx-keyring.asc
             ```
 
-        === "Debian 10"
-            ```bash
-            sudo cp /opt/intel/sgx_debian_local_repo/keys/intel-sgx.key /usr/share/keyrings/intel-sgx-keyring.asc
-            ```
-
     - Update the package index and install the required packages:
 
         === "Debian 13"
@@ -171,12 +141,6 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
             ```
 
         === "Debian 12"
-            ```bash
-            sudo apt-get update
-            sudo apt-get install libsgx-quote-ex libsgx-dcap-ql
-            ```
-
-        === "Debian 10"
             ```bash
             sudo apt-get update
             sudo apt-get install libsgx-quote-ex libsgx-dcap-ql
@@ -236,32 +200,6 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
                 tee-appraisal-tool-dbgsym
             ```
 
-        === "Debian 10"
-            ```bash
-            sudo apt-get install \
-                libsgx-aesm-ecdsa-plugin-dbgsym \
-                libsgx-aesm-pce-plugin-dbgsym \
-                libsgx-aesm-quote-ex-plugin-dbgsym \
-                libsgx-dcap-default-qpl-dbgsym \
-                libsgx-dcap-ql-dbgsym \
-                libsgx-dcap-quote-verify-dbgsym \
-                libsgx-enclave-common-dbgsym \
-                libsgx-pce-logic-dbgsym \
-                libsgx-qe3-logic-dbgsym \
-                libsgx-quote-ex-dbgsym \
-                libsgx-ra-network-dbgsym \
-                libsgx-ra-uefi-dbgsym \
-                libsgx-tdx-logic-dbgsym \
-                libsgx-uae-service-dbgsym \
-                libsgx-urts-dbgsym \
-                libtdx-attest-dbgsym \
-                sgx-aesm-service-dbgsym \
-                sgx-pck-id-retrieval-tool-dbgsym \
-                sgx-ra-service-dbgsym \
-                tdx-qgs-dbgsym \
-                tee-appraisal-tool-dbgsym
-            ```
-
     - **(Optional)** If you intend to run an application that uses an Intel® SGX enclave requiring the Provision Key Access, your user needs to be added to the group `sgx_prv`.
         Note that any enclave obtaining an SGX Quote using the DCAP Quote Generation Library requires this access.
         A user `<username>` can be added to the group with the following command:
@@ -272,11 +210,6 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
             ```
 
         === "Debian 12"
-            ```bash
-            sudo usermod -aG sgx_prv <username>
-            ```
-
-        === "Debian 10"
             ```bash
             sudo usermod -aG sgx_prv <username>
             ```
@@ -342,42 +275,42 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
         === "CentOS Stream 10"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/centos-stream10/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/centos-stream10/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
         === "CentOS Stream 9"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/centos-stream9/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/centos-stream9/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
         === "Red Hat Enterprise Linux 10.2"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/rhel10.2-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/rhel10.2-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
         === "Red Hat Enterprise Linux 10.0"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/rhel10.0-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/rhel10.0-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
         === "Red Hat Enterprise Linux 9.8"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/rhel9.8-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/rhel9.8-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
         === "Red Hat Enterprise Linux 9.6"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/rhel9.6-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/rhel9.6-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
@@ -777,14 +710,14 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
         === "SUSE Linux Enterprise Server 16.0"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/suse16-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/suse16-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
         === "SUSE Linux Enterprise Server 15 SP7"
             ```bash
             local_sum=$(sha256sum sgx_rpm_local_repo.tgz | awk '{print $1}')
-            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/suse15.7-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
+            remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/suse15.7-server/sgx_rpm_local_repo.tgz' | awk '{print $1}')
             if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
             ```
 
@@ -1120,21 +1053,21 @@ To start an application that uses an Intel® SGX enclave, install the necessary 
             === "Ubuntu 26.04"
                 ```bash
                 local_sum=$(sha256sum sgx_debian_local_repo.tgz | awk '{print $1}')
-                remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/ubuntu26.04-server/sgx_debian_local_repo.tgz' | awk '{print $1}')
+                remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/ubuntu26.04-server/sgx_debian_local_repo.tgz' | awk '{print $1}')
                 if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
                 ```
 
             === "Ubuntu 24.04"
                 ```bash
                 local_sum=$(sha256sum sgx_debian_local_repo.tgz | awk '{print $1}')
-                remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/ubuntu24.04-server/sgx_debian_local_repo.tgz' | awk '{print $1}')
+                remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/ubuntu24.04-server/sgx_debian_local_repo.tgz' | awk '{print $1}')
                 if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
                 ```
 
             === "Ubuntu 22.04"
                 ```bash
                 local_sum=$(sha256sum sgx_debian_local_repo.tgz | awk '{print $1}')
-                remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.27.1.cfg | grep 'distro/ubuntu22.04-server/sgx_debian_local_repo.tgz' | awk '{print $1}')
+                remote_sum=$(curl -s https://download.01.org/intel-sgx/latest/dcap-latest/linux/SHA256SUM_dcap_1.28.cfg | grep 'distro/ubuntu22.04-server/sgx_debian_local_repo.tgz' | awk '{print $1}')
                 if [[ "$local_sum" == "$remote_sum" ]]; then echo "Checksum matches"; else echo "Checksum mismatch!"; fi
                 ```
 
@@ -1329,37 +1262,37 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
         === "CentOS Stream 10"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/centos-stream10/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/centos-stream10/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "CentOS Stream 9"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/centos-stream9/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/centos-stream9/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Red Hat Enterprise Linux 10.2"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel10.2-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel10.2-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Red Hat Enterprise Linux 10.0"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel10.0-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel10.0-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Red Hat Enterprise Linux 9.8"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel9.8-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel9.8-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Red Hat Enterprise Linux 9.6"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel9.6-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/rhel9.6-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
     3. Adjust the permissions of the Intel® SGX SDK binary:
@@ -1528,13 +1461,13 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
         === "SUSE Linux Enterprise Server 16.0"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/suse16-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/suse16-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "SUSE Linux Enterprise Server 15 SP7"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/suse15.7-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/suse15.7-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
     3. Adjust the permissions of the Intel® SGX SDK binary:
@@ -1609,12 +1542,6 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
             sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 1
             ```
 
-        === "Debian 10"
-            ```bash
-            sudo apt-get install build-essential python3
-            sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 1
-            ```
-
         === "Ubuntu 26.04"
             ```bash
             sudo apt-get install build-essential python-is-python3
@@ -1638,37 +1565,31 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
         === "Debian 13"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/Debian13/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/Debian13/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Debian 12"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/Debian12/sgx_linux_x64_sdk_2.30.101.1.bin
-            ```
-
-        === "Debian 10"
-            ```bash
-            curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/Debian10/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/Debian12/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Ubuntu 26.04"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/ubuntu26.04-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/ubuntu26.04-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Ubuntu 24.04"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/ubuntu24.04-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/ubuntu24.04-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
         === "Ubuntu 22.04"
             ```bash
             curl -fsSLo sgx_linux_x64_sdk.bin \
-                https://download.01.org/intel-sgx/latest/linux-latest/distro/ubuntu22.04-server/sgx_linux_x64_sdk_2.30.101.1.bin
+                https://download.01.org/intel-sgx/latest/linux-latest/distro/ubuntu22.04-server/sgx_linux_x64_sdk_2.31.100.1.bin
             ```
 
     3. Adjust the permissions of the Intel® SGX SDK binary:
@@ -1679,11 +1600,6 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
             ```
 
         === "Debian 12"
-            ```bash
-            chmod +x sgx_linux_x64_sdk.bin
-            ```
-
-        === "Debian 10"
             ```bash
             chmod +x sgx_linux_x64_sdk.bin
             ```
@@ -1711,11 +1627,6 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
             ```
 
         === "Debian 12"
-            ```bash
-            ./sgx_linux_x64_sdk.bin
-            ```
-
-        === "Debian 10"
             ```bash
             ./sgx_linux_x64_sdk.bin
             ```
@@ -1756,11 +1667,6 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
                 ./sgx_linux_x64_sdk.bin --prefix {SDK_INSTALL_PATH_PREFIX}
                 ```
 
-            === "Debian 10"
-                ```bash
-                ./sgx_linux_x64_sdk.bin --prefix {SDK_INSTALL_PATH_PREFIX}
-                ```
-
             === "Ubuntu 26.04"
                 ```bash
                 ./sgx_linux_x64_sdk.bin --prefix {SDK_INSTALL_PATH_PREFIX}
@@ -1784,11 +1690,6 @@ Additionally, you have to install the Intel® SGX Software Development Kit (Inte
             ```
 
         === "Debian 12"
-            ```bash
-            source <Intel SGX SDK Installation Path>/sgxsdk/environment
-            ```
-
-        === "Debian 10"
             ```bash
             source <Intel SGX SDK Installation Path>/sgxsdk/environment
             ```
