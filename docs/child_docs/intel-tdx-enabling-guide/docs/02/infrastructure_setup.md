@@ -920,6 +920,7 @@ Detailed steps to use this registration method:
         === "CentOS Stream 10"
 
             ``` { .text }
+            cd PCKIDRetrievalTool
             sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
@@ -930,6 +931,7 @@ Detailed steps to use this registration method:
         === "openSUSE 16"
 
             ``` { .text }
+            cd PCKIDRetrievalTool
             sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
@@ -940,6 +942,7 @@ Detailed steps to use this registration method:
         === "RHEL 10.2"
 
             ``` { .text }
+            cd PCKIDRetrievalTool
             sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
@@ -950,15 +953,18 @@ Detailed steps to use this registration method:
         === "SLES 16.0 QU0"
 
             ``` { .text }
+            cd PCKIDRetrievalTool
             sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
                 -proxy_type YOUR_PROXY_TYPE \
                 -use_secure_cert true
             ```
+
         === "Ubuntu 26.04"
 
             ``` { .text }
+            cd PCKIDRetrievalTool
             sudo ./PCKIDRetrievalTool \
                 -url https://YOUR_PCCS_URL:YOUR_PCCS_PORT \
                 -user_token YOUR_USER_TOKEN \
